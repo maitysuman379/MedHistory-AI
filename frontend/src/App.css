@@ -1,0 +1,18 @@
+
+/* =========================================
+   APPLICATION ROOT STYLES
+   MedHistory AI
+========================================= */
+
+/* Main React application wrapper */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Root application container */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}

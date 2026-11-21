@@ -1,0 +1,348 @@
+
+/* =========================================
+   MEDHISTORY AI
+   MODERN NAVBAR
+========================================= */
+
+/* Navbar wrapper */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Main navbar container */
+.navbar-container {
+  width: min(1240px, 90%);
+  min-height: 82px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+
+  text-decoration: none;
+}
+
+.navbar-brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.navbar-brand-text {
+  color: var(--color-secondary);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.navbar-brand-text span {
+  color: var(--color-primary);
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.navbar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+}
+
+.navbar-link {
+  position: relative;
+  padding: 10px 0;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+/* Animated underline */
+.navbar-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
+
+  transition: width 0.25s ease;
+}
+
+.navbar-link:hover {
+  color: var(--color-primary);
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   DESKTOP ACTIONS
+========================================= */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-login {
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.navbar-login:hover {
+  color: var(--color-primary);
+}
+
+/* Primary CTA */
+.navbar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+  padding: 0 23px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    110deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 5px 15px rgba(22, 134, 201, 0.16);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.navbar-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 8px 20px rgba(22, 134, 201, 0.24);
+}
+
+/* Mobile-only actions */
+.navbar-mobile-actions {
+  display: none;
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.navbar-menu-toggle {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.navbar-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--color-secondary);
+
+  transition: all 0.25s ease;
+}
+
+/* Hamburger to close animation */
+.navbar-menu-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-menu-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-menu-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 3px solid rgba(22, 134, 201, 0.45);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .navbar-container {
+    min-height: 74px;
+    gap: 16px;
+  }
+
+  .navbar-menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .navbar-actions {
+    display: none;
+  }
+
+  .navbar-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+    padding: 14px 5% 24px;
+
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: 0 14px 28px rgba(23, 43, 77, 0.08);
+  }
+
+  .navbar-navigation-open {
+    display: flex;
+  }
+
+  .navbar-link {
+    padding: 15px 2px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .navbar-link::after {
+    display: none;
+  }
+
+  .navbar-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
+  }
+
+  .navbar-mobile-actions .navbar-login {
+    padding: 10px 0;
+  }
+
+  .navbar-mobile-actions .navbar-cta {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+  .navbar-container {
+    width: 92%;
+    min-height: 68px;
+  }
+
+  .navbar-brand {
+    gap: 8px;
+  }
+
+  .navbar-brand-logo {
+    width: 39px;
+    height: 39px;
+  }
+
+  .navbar-brand-text {
+    font-size: 18px;
+    letter-spacing: -0.6px;
+  }
+
+  .navbar-menu-toggle {
+    width: 41px;
+    height: 41px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

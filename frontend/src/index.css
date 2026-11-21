@@ -1,0 +1,121 @@
+
+/* =========================================
+   MEDHISTORY AI
+   GLOBAL STYLESHEET
+========================================= */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   DESIGN SYSTEM VARIABLES
+========================================= */
+
+:root {
+  /* Typography */
+  font-family: 'Inter', sans-serif;
+
+  /* Brand Colors */
+  --color-primary: #1686c9;
+  --color-primary-dark: #116da5;
+  --color-secondary: #172b4d;
+  --color-accent: #14b8a6;
+
+  /* Background Colors */
+  --color-background: #ffffff;
+  --color-background-soft: #f5faff;
+
+  /* Text Colors */
+  --color-text-primary: #172b4d;
+  --color-text-secondary: #64748b;
+
+  /* Border Colors */
+  --color-border: #e2e8f0;
+
+  /* Typography Rendering */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Default Theme */
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+/* =========================================
+   CSS RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HTML & BODY
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+/* =========================================
+   COMMON ELEMENTS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Accessible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
